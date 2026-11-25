@@ -74,6 +74,25 @@ crowd into the microphone before answering it:
 An item that is still open in the next reply is restated in full there, not
 referred to ("still waiting for (a)/(b)").
 
+## Open items are checked, not remembered
+
+An item is listed as open only if it is still open when checked in this turn. Do not
+list it because it was open when last looked at. The user works alongside: they push,
+set the secret, create the branch or change the setting while the agent is busy, and
+often say nothing about it.
+
+- Before the reply, check every item of "Needs you" and **Waits its turn** again with
+  the call that shows its state: the secrets list, the branch and its upstream, the
+  pull request, the CI run, the setting. Where it is, look at the real thing, not the
+  start-of-session snapshot.
+- An item that turns out done is dropped, not reported as waiting.
+- An item that cannot be checked from here says so: "not checkable here", not
+  "missing".
+- A check fed placeholder data, such as an offline run given empty settings, proves
+  nothing either way. Its result is never reported as a gap.
+- A path, mount or tool counts as absent only after it has been looked for where
+  this environment says such things are, not after one guess.
+
 Nothing needed from the user: leave the block out; the reply is then the
 stamp, a line of outcome and, if long, the FYI block. A reply of a few lines
 needs no headings at all.
@@ -198,6 +217,8 @@ Recommend A.
 - [ ] In a long reply: is "Needs you" the last block, does it hold exactly
       one decision or action, and can it be answered without scrolling up or
       remembering an earlier message?
+- [ ] Was every item of "Needs you" and **Waits its turn** checked again in
+      this turn, and was every item already done dropped?
 - [ ] Is everything else that is open listed as waiting, without asking?
 - [ ] Is everything that asks for nothing under "FYI, nothing to do"?
 - [ ] Does the reply start with `OK` or `NO`, and nothing before it?
