@@ -34,10 +34,23 @@ fucking good".
 
 It is in Claude Code's official marketplace, so there is nothing to add first.
 
-## refresh.list
+## Extension files
 
-`refresh` loads the skills listed in `~/.claude/refresh.list`, one per line, in order.
-A line may carry arguments after the skill name; empty lines and `#` comments are ignored.
+The skills ship with defaults; you adapt them with files of your own instead of editing the skills.
+
+- One file per skill: `~/.claude/agent-skills/<skill>.md` for all repos, and optionally
+  `docs/agents/<skill>.md` in a repo. The repo file adds to the global one and wins where
+  they disagree.
+- A setting is a bullet `- <name>: <value>` under a `## Settings` heading. Each skill names
+  its settings and their defaults; a setting you leave out keeps its default.
+- A skill without settings or lists of yours needs no file.
+
+### refresh.md
+
+`refresh` loads the skills listed in `~/.claude/agent-skills/refresh.md`, then those in the
+repo's `docs/agents/refresh.md`, one per line, in order. A line may carry arguments after the
+skill name; empty lines and `#` comments are ignored. Until 0.4.0, `~/.claude/refresh.list`
+is still read when `refresh.md` does not exist.
 
 ```
 # standing policies, loaded in this order
