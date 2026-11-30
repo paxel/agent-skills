@@ -27,22 +27,28 @@ it, fix something by hand and say "continue" at any point.
 2. Invoke it again after every context compaction. Fix loops are long, and
    that is where build limits and commit rules get lost.
 
-### 2. Read the shipping rules
+### 2. Read the extension files
 
-1. Read `~/.claude/shipping-rules.md` (global), then the repo's
-   `docs/agents/shipping-rules.md`. The repo's rules add to the global
-   ones; they never silently drop one. Either file may be missing.
-2. A rule is one Markdown bullet in plain language. When it carries a
-   command in backticks, that command is the check, run exactly as
-   written:
+1. Read `~/.claude/agent-skills/ship-it.md` (global), then the repo's
+   `docs/agents/ship-it.md`. The repo's file adds to the global one and
+   wins where they disagree; it never silently drops a rule. Either file
+   may be missing.
+2. Old names, read only when the new file at the same level does not
+   exist: `~/.claude/shipping-rules.md` and `docs/agents/shipping-rules.md`.
+   This fallback goes in the next minor version.
+3. The shipping rules are the bullets under `## Rules`, and any bullet
+   outside a heading, so an old file works unchanged. A rule is one
+   Markdown bullet in plain language. When it carries a command in
+   backticks, that command is the check, run exactly as written:
 
    ```
+   ## Rules
    - The changelog has an entry for every user-visible change.
    - The version is bumped compared to the last tag.
    - No dependency has a known vulnerability: `cargo deny check`
    ```
 
-3. Every rule is a gate of its own and is reported as met or not met.
+4. Every rule is a gate of its own and is reported as met or not met.
 
 ### 3. Local gate
 
@@ -104,7 +110,8 @@ that keeps agents to compile gates and touched tests does not apply here.
 The user says "from now on, …" during a run:
 
 1. Ask once: global or this repo.
-2. Write the rule into that `shipping-rules.md`, in the format of step 2.
+2. Write the rule under `## Rules` in that `ship-it.md`, in the format of
+   step 2. A file still under its old name is renamed first.
 3. In the repo file, commit it on its own: `Add shipping rule: <rule>`.
 4. Check the new rule in this same run.
 

@@ -59,14 +59,16 @@ my-commit-rules
 agent-skills:blunt-replies
 ```
 
-## shipping-rules.md
+### ship-it.md
 
-`ship-it` checks the rules in `~/.claude/shipping-rules.md` (all repos) and in the repo's
-`docs/agents/shipping-rules.md` (adds to the global ones). One rule per bullet, in plain language;
-a command in backticks is run exactly as written. Say "from now on, …" during a run and `ship-it`
-writes the rule down for you.
+`ship-it` checks the rules in `~/.claude/agent-skills/ship-it.md` (all repos) and in the repo's
+`docs/agents/ship-it.md` (adds to the global ones). One rule per bullet under `## Rules`, in plain
+language; a command in backticks is run exactly as written. Say "from now on, …" during a run and
+`ship-it` writes the rule down for you. Until 0.4.0, `shipping-rules.md` is still read under its
+old names when `ship-it.md` does not exist.
 
 ```
+## Rules
 - The changelog has an entry for every user-visible change.
 - The version is bumped compared to the last tag.
 - No dependency has a known vulnerability: `cargo deny check`
