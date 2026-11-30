@@ -53,9 +53,10 @@ it, fix something by hand and say "continue" at any point.
 5. The settings are the bullets under `## Settings`, as `- <name>: <value>`.
    A setting left out keeps its default:
 
-   | Setting    | Default | Meaning                                                |
-   |------------|---------|--------------------------------------------------------|
-   | `early-pr` | `off`   | `on`: push and open a draft pull request before step 3 |
+   | Setting               | Default | Meaning                                                       |
+   |-----------------------|---------|---------------------------------------------------------------|
+   | `early-pr`            | `off`   | `on`: push and open a draft pull request before step 3        |
+   | `default-branch-stop` | `on`    | `on`: ask once before pushing the repository's default branch |
 
 ### 3. Local gate
 
@@ -96,8 +97,11 @@ that keeps agents to compile gates and touched tests does not apply here.
 
 ### 5. Push
 
-1. The checked-out branch is the repository's default branch: stop and ask
-   once before pushing. A push there can start a release or a deploy.
+1. The checked-out branch is the repository's default branch and
+   `default-branch-stop` is `on`: stop and ask once before pushing; the
+   user decides whether the default branch is pushed from here. With `off`
+   it is pushed like any other branch, and a refusal by its protection is
+   handled by item 3.
 2. Push the branch to its upstream.
 3. The push is refused (a permission rule, a missing credential): say in one
    line what has to be pushed where, and wait until the user says it is

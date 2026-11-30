@@ -78,6 +78,8 @@ Settings, under `## Settings`:
 
 - `early-pr` (default `off`): `on` pushes and opens a draft pull request before the local gate, so
   the CI runs while the local gate does; the draft is marked ready once everything is green.
+- `default-branch-stop` (default `on`): ask once before pushing the repository's default branch;
+  `off` pushes it like any other branch.
 
 ## License
 
