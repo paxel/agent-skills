@@ -50,7 +50,24 @@ it, fix something by hand and say "continue" at any point.
 
 4. Every rule is a gate of its own and is reported as met or not met.
 
+5. The settings are the bullets under `## Settings`, as `- <name>: <value>`.
+   A setting left out keeps its default:
+
+   | Setting    | Default | Meaning                                                |
+   |------------|---------|--------------------------------------------------------|
+   | `early-pr` | `off`   | `on`: push and open a draft pull request before step 3 |
+
 ### 3. Local gate
+
+With `early-pr: on`, first push and open the pull request, so the CI runs
+while the local gate does:
+
+1. Push `HEAD` to the remote branch of the same name, by step 5; when the
+   branch has no upstream yet, the push creates it (`git push -u origin
+   HEAD`).
+2. No pull request for the branch: open one as a draft
+   (`gh pr create --draft --fill`). An existing one is reused.
+3. Then run the local gate below; step 6 reads the CI result after it.
 
 Calling this skill is the user asking for the full suites locally; a rule
 that keeps agents to compile gates and touched tests does not apply here.
@@ -119,7 +136,8 @@ The user says "from now on, …" during a run:
 
 Stop and report:
 
-- **Green**: local gate, CI and the review are all green. Merging and
+- **Green**: local gate, CI and the review are all green. With
+  `early-pr: on`, mark the draft ready (`gh pr ready`). Merging and
   releasing are the user's.
 - **Going in circles**: the same gate, CI job or review comment is still red
   after 3 fix rounds.
@@ -150,8 +168,10 @@ After a stop, the user may fix something by hand and say "continue".
 
 - **Branches.** Never create or switch a branch. The commits go where the
   user is.
-- **Outward is the user's,** except the push this skill exists for: no
-  pull request, no merge, no release, no comments, no messages to anybody.
+- **Outward is the user's,** except the push this skill exists for and,
+  with `early-pr: on`, the draft pull request and marking it ready: no
+  other pull request, no merge, no release, no comments, no messages to
+  anybody.
 - **Nothing extra.** Fix what a gate, the CI or a review comment reports.
   Things noticed on the way go into the summary, not into the code.
 - **Never on the agent's own recommendation:** deleting user data, rewriting

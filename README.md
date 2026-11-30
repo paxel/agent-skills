@@ -74,6 +74,11 @@ old names when `ship-it.md` does not exist.
 - No dependency has a known vulnerability: `cargo deny check`
 ```
 
+Settings, under `## Settings`:
+
+- `early-pr` (default `off`): `on` pushes and opens a draft pull request before the local gate, so
+  the CI runs while the local gate does; the draft is marked ready once everything is green.
+
 ## License
 
 MIT
