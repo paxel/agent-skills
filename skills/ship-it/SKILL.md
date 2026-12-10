@@ -1,6 +1,6 @@
 ---
 name: ship-it
-description: Follow-up to a long walk. Runs everything the CI would run, locally and as fully as possible, fixes what is red and repeats; pushes when green (or has the user push), reads the CI result, fixes and repeats; then weighs the PR review comments, fixes the plausible ones and repeats. Checks the user's shipping rules on every round, stops with a summary whenever it must, and continues from wherever the user left off.
+description: Follow-up to a long walk. Runs everything the CI would run, locally and as fully as possible, fixes what is red and repeats; pushes when green (or has the user push), reads the CI result, fixes and repeats; then weighs the PR review comments, fixes the plausible ones and repeats. Before reporting green, checks that every ticket of the milestone is implemented, goes back to a long walk when one is not, and moves what cannot be done here out into a new ticket. Checks the user's shipping rules on every round, stops with a summary whenever it must, and continues from wherever the user left off.
 ---
 
 # Ship it
@@ -18,6 +18,7 @@ it, fix something by hand and say "continue" at any point.
 - `/ship-it`, "ship it", "get this through CI"
 - "continue" after a `ship-it` stop
 - After a long walk, when the user wants the result pushed and green.
+- From step 9, after the long walk it sent back to has finished.
 
 ## Procedures
 
@@ -108,12 +109,48 @@ The user says "from now on, …" during a run:
 3. In the repo file, commit it on its own: `Add shipping rule: <rule>`.
 4. Check the new rule in this same run.
 
-### 9. Stop
+### 9. Milestone complete
+
+Before the pull request is reported green, check that the work it ships is
+all there:
+
+1. Find the milestone being shipped: the milestone of the long walk that
+   came before, or the milestone named like the version at HEAD. None: skip
+   this step and note it in the summary.
+2. List its open tickets, using the project's tracker rules
+   (`docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`). A
+   ticket counts as done when it carries the implemented label.
+3. Any ticket still `ready-for-agent`: go back to `agent-skills:long-walk`
+   for that milestone, then start this skill again from the local gate.
+4. What cannot be done in the milestone is moved out of it, so the
+   milestone is complete. Every move-out is proposed to the user first and
+   done only after the user acks it, one move-out per question (the
+   ticket, the part, why it cannot be done here, where it would go).
+   Rejected: the ticket stays in the milestone, and the report is not
+   green. Acked:
+   - A part of a ticket that cannot be done here (it needs a human, an
+     account, a device or a build this environment cannot run): a new
+     ticket for that part, without the milestone, labelled
+     `ready-for-human` or `ready-for-agent` as fits. The original ticket
+     names it and gets the implemented label.
+   - A ticket with nothing done: it leaves the milestone, with a comment
+     saying why.
+   - Nothing worth doing left: no new ticket.
+5. An issue in the milestone that is no ticket (a spec, a report) and
+   still carries `ready-for-agent` after its tickets are implemented: the
+   stale label is removed, with a comment naming the tickets.
+6. Before a merge is proposed, the report lists every ticket of the
+   milestone, one line each, with its status read from the tracker in this
+   turn: implemented (with its commits), moved out (into which new ticket,
+   or out of the milestone, and why), or anything else it still is.
+
+### 10. Stop
 
 Stop and report:
 
-- **Green**: local gate, CI and the review are all green. Merging and
-  releasing are the user's.
+- **Green**: local gate, CI and the review are all green, and every
+  ticket left in the milestone is implemented. Merging and releasing are
+  the user's.
 - **Going in circles**: the same gate, CI job or review comment is still red
   after 3 fix rounds.
 - **Waiting**: for a push, a CI result or an answer.
@@ -124,10 +161,13 @@ The summary, once:
 - what was fixed, with the commits
 - the shipping rules, each met or not met
 - review comments not taken, each with its reason
+- every ticket of the milestone with its status (step 9): implemented,
+  or moved out into which new ticket or out of the milestone, with the
+  reason
 - what was not verified (skipped CI jobs, no pull request, CI not readable)
 - why it stopped, and what is the user's now
 
-### 10. Continue
+### 11. Continue
 
 After a stop, the user may fix something by hand and say "continue".
 
