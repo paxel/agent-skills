@@ -18,7 +18,7 @@ Skills are then available as `agent-skills:<name>`.
 - [customer-service](skills/customer-service/SKILL.md): collect complaints without fixing anything until the queue is closed, then grill them one question at a time.
 - [refresh](skills/refresh/SKILL.md): reload your standing policy skills ("take your pills") and acknowledge each one.
 - [long-walk](skills/long-walk/SKILL.md): after a grilling, carry a whole milestone to committed code without asking, one commit per ticket.
-- [ship-it](skills/ship-it/SKILL.md): after a long walk, run everything the CI would run, push, read the CI result and weigh the review comments; fix and repeat until green.
+- [ship-it](skills/ship-it/SKILL.md): after a long walk, run everything the CI would run, push, read the CI result and weigh the review comments; fix and repeat until green, then check that every ticket of the milestone is implemented: back to a long walk when one is not, and what cannot be done here moved out into a new ticket.
 
 ## Works best with Matt Pocock's skills
 

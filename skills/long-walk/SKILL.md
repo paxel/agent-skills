@@ -87,6 +87,11 @@ part of the march. For each ticket:
 A ticket that needs more than one commit (a repair, a second part) is
 fine; one commit never holds two tickets.
 
+A part of a ticket that cannot be done here (it needs a human, an account,
+a device or a build this environment cannot run): do the rest, and name
+that part in the end report as a move-out to propose. Nothing is moved out
+of a milestone without the user's ack; `agent-skills:ship-it` asks for it.
+
 ### 6. Checkpoint: every five or so commits, and at the end
 
 1. Run the tests of every file touched or added since the last checkpoint,
@@ -97,7 +102,8 @@ fine; one commit never holds two tickets.
 3. Still red after 3 repair rounds for one ticket: give that ticket up.
    - Undo its commits with new revert commits.
    - Comment on the ticket with what failed.
-   - It keeps `ready-for-agent`.
+   - It keeps `ready-for-agent`; the end report proposes moving it out of
+     the milestone, which waits for the user's ack.
    - The march goes on with the rest.
 4. Green: for each ticket the checkpoint covered, remove `ready-for-agent`,
    add `implemented`, and comment with the decisions that were taken for
