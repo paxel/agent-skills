@@ -89,6 +89,9 @@ that keeps agents to compile gates and touched tests does not apply here.
 2. No access: ask the user for the result and wait. The user is the
    fallback for any CI the skill cannot read.
 3. Red: fix (step 4), and the cycle starts again from the local gate.
+4. Where a push to the branch starts no CI (CI runs on pull requests and
+   once per merge), the CI result is the pull request's run for the pushed
+   commit.
 
 ### 7. Review
 
@@ -139,9 +142,9 @@ all there:
 5. An issue in the milestone that is no ticket (a spec, a report) and
    still carries `ready-for-agent` after its tickets are implemented: the
    stale label is removed, with a comment naming the tickets.
-6. Before a merge is proposed, the report lists every ticket of the
-   milestone, one line each, with its status read from the tracker in this
-   turn: implemented (with its commits), moved out (into which new ticket,
+6. Before a release or a merge is proposed, the report lists every ticket
+   of the milestone, one line each, with its status read from the tracker
+   in this turn: implemented (with its commits), moved out (into which new ticket,
    or out of the milestone, and why), or anything else it still is.
 
 ### 10. Stop
@@ -149,8 +152,15 @@ all there:
 Stop and report:
 
 - **Green**: local gate, CI and the review are all green, and every
-  ticket left in the milestone is implemented. Merging and releasing are
-  the user's.
+  ticket left in the milestone is implemented. Releasing and merging are
+  the user's; the report names which of the two comes next:
+  - The milestone is finished and a release is planned: tag the release on
+    the pull request head, let the release go through, then merge the pull
+    request with a merge commit (the rulesets allow merge commits only).
+    The release gate needs the required checks green on the tagged commit.
+  - No release planned: merge the pull request into its base branch.
+  - A tag on the base branch after the merge still works; it is not
+    forbidden.
 - **Going in circles**: the same gate, CI job or review comment is still red
   after 3 fix rounds.
 - **Waiting**: for a push, a CI result or an answer.
